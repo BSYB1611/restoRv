@@ -3,34 +3,36 @@ package id.tyo.restorv
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 class DetailMenuActivity : AppCompatActivity() {
 
-    companion object {
-        const val EXTRA_NAME = "extra_name"
-        const val EXTRA_DESCRIPTION = "extra_description"
-        const val EXTRA_PHOTO = "extra_photo"
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_detail)
 
-        val imgPhoto: ImageView = findViewById(R.id.img_detail_photo)
-        val tvName: TextView = findViewById(R.id.tv_detail_name)
-        val tvDescription: TextView = findViewById(R.id.tv_detail_description)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.detail)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
 
-        val name = intent.getStringExtra(EXTRA_NAME)
-        val description = intent.getStringExtra(EXTRA_DESCRIPTION)
-        val photo = intent.getIntExtra(EXTRA_PHOTO, 0)
+        val tvDetailName = findViewById<TextView>(R.id.tv_detail_name)
+        val tvDetailDescription = findViewById<TextView>(R.id.tv_detail_description)
+        val imgDetailPhoto = findViewById<ImageView>(R.id.img_detail_photo)
 
-        tvName.text = name
-        tvDescription.text = description
+        val name = intent.getStringExtra("extra_name")
+        val description = intent.getStringExtra("extra_description")
+        val photo = intent.getIntExtra("extra_photo", 0)
+
+        tvDetailName.text = name
+        tvDetailDescription.text = description
         if (photo != 0) {
-            imgPhoto.setImageResource(photo)
+            imgDetailPhoto.setImageResource(photo)
         }
     }
 }
-
-typealias DetailActivity = DetailMenuActivity

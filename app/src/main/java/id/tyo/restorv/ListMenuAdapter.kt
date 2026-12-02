@@ -30,11 +30,10 @@ class ListMenuAdapter(private val listMenu: ArrayList<Menu>) :
         holder.tvDescription.text = description
 
         holder.itemView.setOnClickListener {
-            val intentDetail = Intent(holder.itemView.context, DetailMenuActivity::class.java).apply {
-                putExtra(DetailMenuActivity.EXTRA_NAME, name)
-                putExtra(DetailMenuActivity.EXTRA_DESCRIPTION, description)
-                putExtra(DetailMenuActivity.EXTRA_PHOTO, photo)
-            }
+            val intentDetail = Intent(holder.itemView.context, DetailMenuActivity::class.java)
+            intentDetail.putExtra("extra_name", name)
+            intentDetail.putExtra("extra_description", description)
+            intentDetail.putExtra("extra_photo", photo)
             holder.itemView.context.startActivity(intentDetail)
         }
     }
